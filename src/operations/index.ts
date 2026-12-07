@@ -14,3 +14,4 @@ export * from './paintMaskOnImage.ts';
 export * from './paintMaskOnMask.ts';
 export * from './correctBackground.ts';
 export * from './extendBorders.ts';
+export * from './layTiles.ts';

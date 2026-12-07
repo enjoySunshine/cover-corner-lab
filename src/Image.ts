@@ -108,6 +108,7 @@ import type {
   CropRectangleOptions,
   ExtractOptions,
   GreyOptions,
+  LayTilesOptions,
   PaintMaskOnImageOptions,
   ThresholdOptions,
 } from './operations/index.ts';
@@ -120,6 +121,7 @@ import {
   cropRectangle,
   extract,
   grey,
+  layTiles,
   paintMaskOnImage,
   split,
   threshold,
@@ -962,6 +964,17 @@ export class Image {
    */
   public paintMask(mask: Mask, options?: PaintMaskOnImageOptions): Image {
     return paintMaskOnImage(this, mask, options);
+  }
+
+  /**
+   * Split the image into square tiles and level every tile independently,
+   * mapping its distinct values onto equally spaced steps covering the whole
+   * value range `[0, maxValue]`.
+   * @param options - Lay tiles options.
+   * @returns The processed image.
+   */
+  public layTiles(options: LayTilesOptions): Image {
+    return layTiles(this, options);
   }
 
   // FILTERS
